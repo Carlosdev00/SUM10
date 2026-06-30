@@ -9,7 +9,7 @@ Pon a prueba tu estrategia y reflejos en cada partida.
 ## 🔢 Demo
 
 Puedes probar el juego desde el siguiente enlace:  
-🔗 *[Demo en vivo](#)* ← *(reemplaza con tu URL de Vercel/Netlify)*
+🔗 *[Demo en vivo](https://carlosdev00.github.io/SUM10/)*
 
 ---
 
