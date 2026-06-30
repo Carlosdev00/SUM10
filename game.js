@@ -66,7 +66,7 @@ const Game = (() => {
   let levelUpOverlay, levelUpNumber;
   let connectionSvg;
   let soundBtn, soundOnIcon, soundOffIcon;
-  let mainMenuOverlay, btnMenu, btnModeInfinite, btnModeTime, btnModeChallenge;
+  let mainMenuOverlay, btnMenu, btnBackMenu, btnModeInfinite, btnModeTime, btnModeChallenge;
   let btnBestScores, btnGoMenu, bestScoresOverlay, btnCloseScores;
   let bestScoreInfiniteEl, bestScoreTimeAttackEl, bestScoreChallengeEl;
 
@@ -125,6 +125,7 @@ const Game = (() => {
     soundOffIcon     = document.getElementById('sound-off-icon');
     mainMenuOverlay  = document.getElementById('main-menu-overlay');
     btnMenu          = document.getElementById('btn-menu');
+    btnBackMenu      = document.getElementById('btn-back-menu');
     btnModeInfinite  = document.getElementById('btn-mode-infinite');
     btnModeTime      = document.getElementById('btn-mode-time');
     btnModeChallenge = document.getElementById('btn-mode-challenge');
@@ -150,6 +151,7 @@ const Game = (() => {
     btnCloseScores.addEventListener('click', () => { ensureAudio(); closeBestScores(); });
     
     btnMenu.addEventListener('click', () => { showMainMenu(); });
+    btnBackMenu.addEventListener('click', () => { ensureAudio(); showMainMenu(); });
     btnGoMenu.addEventListener('click', () => { ensureAudio(); showMainMenu(); });
 
     // Restart button
