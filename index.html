@@ -1,0 +1,183 @@
+<!-- * Copyright (c) 2026 Carlos Eduardo Talero Angel — Bogotá, Colombia. * Todos los derechos reservados.*-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#6C63FF">
+  <meta name="description" content="SUM10 - Connect numbers that add up to 10!">
+
+  <title>SUM10 - Number Puzzle</title>
+
+  <link rel="manifest" href="manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- ============ MAIN MENU OVERLAY ============ -->
+  <div class="main-menu-overlay" id="main-menu-overlay">
+    <div class="main-menu-content">
+      <h1 class="main-title">SUM10</h1>
+      <p class="main-subtitle">Conecta números que sumen 10</p>
+      <div class="menu-buttons">
+        <button class="btn-mode mode-infinite" id="btn-mode-infinite" data-mode="infinite">
+          <span class="mode-title">MODO INFINITO</span>
+          <span class="mode-desc">Sin tiempo límite</span>
+        </button>
+        <button class="btn-mode mode-time" id="btn-mode-time" data-mode="time_attack">
+          <span class="mode-title">1 MINUTO</span>
+          <span class="mode-desc">Contra el reloj</span>
+        </button>
+        <button class="btn-mode mode-challenge" id="btn-mode-challenge" data-mode="challenge">
+          <span class="mode-title">RETO 5 SEGUNDOS</span>
+          <span class="mode-desc">Frenesí de combos</span>
+        </button>
+        <button class="btn-best-scores" id="btn-best-scores">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path>
+          </svg>
+          BEST SCORES
+        </button>
+      </div>
+    </div>
+    <div class="menu-copyright">Copyright (c) 2026</div>
+  </div>
+
+  <!-- ============ HEADER ============ -->
+  <header class="game-header">
+    <div class="header-item">
+      <span class="header-label">SCORE</span>
+      <span class="header-value" id="score-display">0</span>
+    </div>
+    <div class="header-item header-center">
+      <span class="header-label">LEVEL</span>
+      <span class="header-value" id="level-display">1</span>
+    </div>
+    <div class="header-item">
+      <span class="header-label">TIME</span>
+      <span class="header-value" id="timer-display">00:00</span>
+    </div>
+  </header>
+
+  <!-- ============ COMBO POPUP ============ -->
+  <div class="combo-popup" id="combo-popup" aria-hidden="true">
+    <span class="combo-text" id="combo-text">x2 COMBO!</span>
+  </div>
+
+  <!-- ============ GAME BOARD ============ -->
+  <main class="game-container">
+    <!-- Floating sum bubble -->
+    <div class="sum-bubble" id="sum-bubble" aria-hidden="true">
+      <span id="sum-bubble-text">0</span>
+    </div>
+
+    <!-- Particle canvas overlay -->
+    <canvas id="particle-canvas"></canvas>
+
+    <!-- SVG overlay for connection lines -->
+    <svg class="connection-lines" id="connection-lines"></svg>
+
+    <!-- The grid -->
+    <div class="game-board" id="game-board"></div>
+
+    <!-- Hint text for first-time players -->
+    <div class="hint-text" id="hint-text">Swipe to connect = 10</div>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="game-footer">
+    <button class="btn-menu" id="btn-menu" aria-label="Main Menu">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="3" y1="12" x2="21" y2="12"></line>
+        <line x1="3" y1="6" x2="21" y2="6"></line>
+        <line x1="3" y1="18" x2="21" y2="18"></line>
+      </svg>
+      MENU
+    </button>
+    <button class="btn-restart" id="btn-restart" aria-label="Restart game">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="23 4 23 10 17 10"></polyline>
+        <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+      </svg>
+      RESTART
+    </button>
+    <button class="btn-sound" id="btn-sound" aria-label="Toggle sound">
+      <svg id="sound-on-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+      </svg>
+      <svg id="sound-off-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <line x1="23" y1="9" x2="17" y2="15"></line>
+        <line x1="17" y1="9" x2="23" y2="15"></line>
+      </svg>
+    </button>
+  </footer>
+
+  <!-- ============ GAME OVER OVERLAY ============ -->
+  <div class="game-over-overlay" id="game-over-overlay" aria-hidden="true">
+    <div class="game-over-card">
+      <h2 class="game-over-title" id="game-over-title">GAME OVER</h2>
+      <div class="game-over-stats">
+        <div class="stat-row">
+          <span class="stat-label">Final Score</span>
+          <span class="stat-value" id="final-score">0</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Best Score</span>
+          <span class="stat-value" id="best-score">0</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Time Survived</span>
+          <span class="stat-value" id="final-time">00:00</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Max Combo</span>
+          <span class="stat-value" id="max-combo">x1</span>
+        </div>
+      </div>
+      <div class="game-over-actions">
+        <button class="btn-play-again" id="btn-play-again">PLAY AGAIN</button>
+        <button class="btn-go-menu" id="btn-go-menu">MENU</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ BEST SCORES OVERLAY ============ -->
+  <div class="best-scores-overlay" id="best-scores-overlay" aria-hidden="true">
+    <div class="best-scores-card">
+      <h2 class="best-scores-title">BEST SCORES</h2>
+      <div class="best-scores-stats">
+        <div class="score-mode-row">
+          <span class="mode-label-title">MODO INFINITO</span>
+          <span class="mode-score-value" id="best-score-infinite">0</span>
+        </div>
+        <div class="score-mode-row">
+          <span class="mode-label-title">1 MINUTO</span>
+          <span class="mode-score-value" id="best-score-time-attack">0</span>
+        </div>
+        <div class="score-mode-row">
+          <span class="mode-label-title">RETO 5 SEGUNDOS</span>
+          <span class="mode-score-value" id="best-score-challenge">0</span>
+        </div>
+      </div>
+      <button class="btn-close-scores" id="btn-close-scores">CERRAR</button>
+    </div>
+  </div>
+
+  <!-- ============ LEVEL UP OVERLAY ============ -->
+  <div class="level-up-overlay" id="level-up-overlay" aria-hidden="true">
+    <span class="level-up-text">LEVEL <span id="level-up-number">2</span></span>
+  </div>
+
+  <!-- Scripts -->
+  <script src="audio.js"></script>
+  <script src="particles.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

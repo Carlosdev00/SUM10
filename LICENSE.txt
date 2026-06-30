@@ -1,0 +1,138 @@
+================================================================================
+                         SUM10 — LICENCIA DE USO
+                         Todos los derechos reservados
+================================================================================
+
+Copyright (c) 2025 Carlos Eduardo Talero Angel — Bogotá, Colombia.
+Todos los derechos reservados.
+
+Este juego, incluyendo su código fuente, código compilado, componentes,
+interfaces, mecánicas de juego, lógica de generación de números aleatorios,
+sistema de puntuación, diseño visual, estilos, flujos de usuario,
+documentación y cualquier otro elemento asociado a SUM10 (en adelante,
+"el Juego"), es propiedad exclusiva de su autor y está protegido por las
+leyes de derechos de autor aplicables a nivel nacional e internacional,
+incluyendo la legislación colombiana sobre propiedad intelectual
+(Ley 23 de 1982 y normas concordantes).
+
+--------------------------------------------------------------------------------
+1. RESTRICCIONES DE USO
+--------------------------------------------------------------------------------
+
+Queda estrictamente PROHIBIDO, sin autorización previa y por escrito del autor:
+
+  a) Copiar, reproducir, distribuir o publicar el Juego o cualquier parte
+     de él, ya sea de forma gratuita o comercial.
+
+  b) Modificar, adaptar, traducir, descompilar, realizar ingeniería inversa,
+     desensamblar o derivar obras basadas en el Juego o sus componentes.
+
+  c) Sublicenciar, vender, arrendar, prestar o transferir el Juego o
+     cualquier derecho sobre él a terceros.
+
+  d) Utilizar el nombre "SUM10", su logotipo, diseño, mecánica de juego o
+     cualquier elemento visual o funcional del Juego con fines comerciales,
+     publicitarios o de competencia desleal.
+
+  e) Publicar, subir o compartir el código fuente del Juego en repositorios
+     públicos, foros o redes de distribución sin autorización expresa
+     del autor.
+
+  f) Replicar, reimplementar o reutilizar la mecánica de acumulación, el
+     sistema de puntuación o la lógica de generación aleatoria del Juego
+     en otros proyectos o productos sin licencia comercial vigente.
+
+--------------------------------------------------------------------------------
+2. LICENCIA DE USO AUTORIZADO
+--------------------------------------------------------------------------------
+
+El adquiriente legítimo del Juego recibe una licencia personal,
+intransferible y no exclusiva para:
+
+  - Instalar y ejecutar el Juego en sus propios dispositivos, entornos o
+    servidores de uso privado.
+  - Utilizar el Juego con los fines acordados en el contrato de compra o
+    acuerdo comercial celebrado con el autor.
+
+Esta licencia NO otorga ningún derecho de propiedad intelectual sobre el
+Juego, su mecánica ni su diseño.
+
+--------------------------------------------------------------------------------
+3. DEMOSTRACIONES Y MATERIAL PÚBLICO
+--------------------------------------------------------------------------------
+
+Cualquier versión de demostración, captura de pantalla, video promocional o
+material de presentación del Juego publicado públicamente por el autor
+tiene como único fin la presentación y comercialización del producto.
+
+Dicho material no constituye una cesión de derechos ni autoriza su
+reproducción, distribución o uso por parte de terceros.
+
+--------------------------------------------------------------------------------
+4. PROPIEDAD INTELECTUAL
+--------------------------------------------------------------------------------
+
+Todos los elementos del Juego, incluyendo pero no limitándose a: nombre,
+logotipo, diseño de interfaces, mecánica de acumulación numérica, sistema
+de puntuación, lógica de aleatoriedad, estilos visuales, código fuente y
+documentación técnica, son propiedad exclusiva del autor.
+
+La mecánica de juego implementada en SUM10, basada en la acumulación de un
+valor objetivo de diez (10) mediante números generados aleatoriamente,
+constituye una obra intelectual original protegida en su expresión e
+implementación. Ninguna parte de esta licencia debe interpretarse como una
+transferencia de derechos de propiedad intelectual al adquiriente o usuario.
+
+--------------------------------------------------------------------------------
+5. CONFIDENCIALIDAD
+--------------------------------------------------------------------------------
+
+El adquiriente se compromete a mantener en estricta confidencialidad el
+código fuente, la lógica interna y cualquier información técnica del Juego
+a la que tenga acceso. Esta obligación de confidencialidad se mantiene
+vigente incluso tras la finalización de cualquier acuerdo comercial entre
+las partes.
+
+--------------------------------------------------------------------------------
+6. GARANTÍA Y RESPONSABILIDAD
+--------------------------------------------------------------------------------
+
+El Juego se proporciona "TAL CUAL", sin garantías de ningún tipo, expresas
+o implícitas. El autor no se hace responsable de daños directos, indirectos,
+incidentales o consecuentes derivados del uso, mal uso o imposibilidad de
+uso del Juego.
+
+El uso de este Juego es exclusivamente de carácter recreativo y de
+entretenimiento.
+
+--------------------------------------------------------------------------------
+7. VIOLACIONES Y ACCIONES LEGALES
+--------------------------------------------------------------------------------
+
+Cualquier uso no autorizado del Juego o de sus componentes constituye una
+violación de esta licencia y de las leyes de propiedad intelectual vigentes
+en Colombia y en el ámbito internacional.
+
+El autor se reserva el derecho de ejercer todas las acciones legales
+disponibles frente a cualquier infracción, incluyendo la exigencia de
+indemnizaciones por daños y perjuicios ante las autoridades competentes.
+
+--------------------------------------------------------------------------------
+8. CONTACTO Y LICENCIAS COMERCIALES
+--------------------------------------------------------------------------------
+
+Para solicitar permisos, adquirir una licencia comercial, realizar acuerdos
+de colaboración o cualquier consulta relacionada con el uso del Juego,
+por favor contacte al autor directamente antes de hacer uso de cualquier
+elemento protegido por esta licencia.
+
+--------------------------------------------------------------------------------
+
+Al descargar, instalar, acceder o utilizar el Juego de cualquier forma,
+usted acepta los términos y condiciones establecidos en esta licencia.
+
+================================================================================
+                   SUM10 © 2025 Carlos Eduardo Talero Angel
+                              Bogotá, Colombia
+                        Todos los derechos reservados
+================================================================================
